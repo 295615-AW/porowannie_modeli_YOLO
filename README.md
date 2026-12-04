@@ -1,7 +1,7 @@
 # porowanie_modeli_YOLO
 
 ## Cel projektu
-Stworzenie dwóch modeli YOLO (yolov8n oraz yolo11s) do rozpoznawania pojazdów na zajęciach z drona oraz porównanie obu modeli biorąc pod uwagę ich hiperparametry.
+Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdów na zajęciach oraz porównanie obu modeli biorąc pod uwagę ich hiperparametry.
 
 ## Zbiór danych i trening
 Do treningu został wykorzystany podzbiór **VisDrone** (20% danych). Modele były trenowane tylko do rozpoznawania: samochodów, vanów, busów dostawczych, furgonetek, samochodów ciężarowych oraz autobusów - są to wybrane 4 kategorie [3, 4, 5, 8] z wszystkich dostępnych w zbiorze danych **VisDrone**. Wybrany podzbiór oraz klasy zawierają zdjęcia różnych pojazdów z różnej wysokości, pod różnymi kątami oraz oświetleniem.
