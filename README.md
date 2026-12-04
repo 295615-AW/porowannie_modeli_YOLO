@@ -12,21 +12,25 @@ Oba modele były trenowane na 12 epokach.
 
 <img width="867" height="141" alt="obraz" src="https://github.com/user-attachments/assets/df76eaca-a871-42b8-be63-9b02c425f512" />
 
-- mniejsza dokładność
-- wysoki FPS
+- mniejszy model - mniej parametrów
+- 
+###### Przewidywania
+- powinien być mniej dokładny, ale szybszy
 
 ### YOLO11s:
 
 <img width="1269" height="107" alt="obraz" src="https://github.com/user-attachments/assets/2313eac8-99af-4665-afe7-44d8c0b33e36" />
 <img width="866" height="145" alt="obraz" src="https://github.com/user-attachments/assets/92791b14-b2d5-4379-bbd3-c12bf5027aa1" />
 
-- większa dokładność
-- mniejszy FPS
+- większy model - więcej parametrów
+- 
+###### Przewidywania
+- powinien być wolniejszy, ale dokładniejszy
 
 ## Porównanie modeli na własnych danych uzyskanych podczas treningu
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
-| Precision | 0.355 | 0.348 |
-| Recall | 0.258 | 0.264 |
-| mAP@0.5 | 0.228 | 0.230 |
-| mAP@0.5:0.95 | 0.122 | 0.124 |
+| Precision | 0.355 | 0. |
+| Recall | 0.258 | 0. |
+| mAP@0.5 | 0.228 | 0. |
+| mAP@0.5:0.95 | 0.122 | 0. |
