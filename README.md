@@ -13,7 +13,7 @@ Oba modele były trenowane na 12 epokach.
 <img width="867" height="141" alt="obraz" src="https://github.com/user-attachments/assets/df76eaca-a871-42b8-be63-9b02c425f512" />
 
 - mniejszy model - mniej parametrów
-- 
+
 ###### Przewidywania
 - powinien być mniej dokładny, ale szybszy
 
@@ -23,7 +23,7 @@ Oba modele były trenowane na 12 epokach.
 <img width="866" height="145" alt="obraz" src="https://github.com/user-attachments/assets/92791b14-b2d5-4379-bbd3-c12bf5027aa1" />
 
 - większy model - więcej parametrów
-- 
+
 ###### Przewidywania
 - powinien być wolniejszy, ale dokładniejszy
 
