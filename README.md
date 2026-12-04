@@ -3,6 +3,9 @@
 ## Cel projektu
 Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdów na zajęciach oraz porównanie obu modeli biorąc pod uwagę ich hiperparametry.
 
+### Warunek
+W ostatecznym wyniku wymagany jest FPS minimum 30.
+
 ## Zbiór danych i trening
 Do treningu został wykorzystany podzbiór **VisDrone** (20% danych). Modele były trenowane tylko do rozpoznawania: samochodów, vanów, busów dostawczych, furgonetek, samochodów ciężarowych oraz autobusów - są to wybrane 4 kategorie [3, 4, 5, 8] z wszystkich dostępnych w zbiorze danych **VisDrone**. Wybrany podzbiór oraz klasy zawierają zdjęcia różnych pojazdów z różnej wysokości, pod różnymi kątami oraz oświetleniem.
 Oba modele były trenowane na 12 epokach.
@@ -30,7 +33,18 @@ Oba modele były trenowane na 12 epokach.
 ## Porównanie modeli na własnych danych uzyskanych podczas treningu
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
-| Precision | 0.355 | 0. |
-| Recall | 0.258 | 0. |
-| mAP@0.5 | 0.228 | 0. |
-| mAP@0.5:0.95 | 0.122 | 0. |
+| Precision | 0.825 | 0.736 |
+| Recall | 0.614 | 0.5549 |
+| mAP@0.5 | 0.712 | 0.614 |
+| mAP@0.5:0.95 | 0.438 | 0.377 |
+
+## Wnioski
+### YOLOv8n:
+- wniosek 1
+- wniosek 2
+- 
+
+### YOLO11s:
+- wniosek 1
+- wniosek 2
+- 
