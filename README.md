@@ -38,6 +38,12 @@ Oba modele były trenowane na 12 epokach.
 | mAP@0.5 | 0.712 | 0.614 |
 | mAP@0.5:0.95 | 0.438 | 0.377 |
 
+## Wyniki testów rozpoznawania pojazdów przez modele
+| Zdjęcie | YOLOv8n | YOLO11s |
+| :--- | :---: | :---: |
+| zdjęcie 1 | 166.0ms | 290.5ms |
+| zdjęcie 2 | 98.0ms | 347.0ms |
+
 ## Wnioski
 ### YOLOv8n:
 - wniosek 1
