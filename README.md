@@ -45,12 +45,13 @@ Oba modele były trenowane na 12 epokach.
 | zdjęcie 2 | 98.0ms | 347.0ms |
 
 ## Wnioski
-### YOLOv8n:
-- wniosek 1
-- wniosek 2
+- modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
+- lepszym rozwiązaniem jest wytrenowanie modeli na bazie danych ****
 - 
+### YOLOv8n:
+- szybciej działa
+- lepszy do szybkiego rozpoznawania podczas lotu dronem
 
 ### YOLO11s:
-- wniosek 1
-- wniosek 2
-- 
+- wolniej działa
+- lepsza dokładność przy mniejszych pojazdach, kosztem czasu działania
