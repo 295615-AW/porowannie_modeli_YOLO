@@ -48,7 +48,7 @@ Oba modele były trenowane na 12 epokach.
 ## Wnioski
 - modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
 - lepszym rozwiązaniem jest wytrenowanie modeli na bazie danych ****
-- 
+
 ### YOLOv8n:
 - szybciej działa
 - lepszy do szybkiego rozpoznawania podczas lotu dronem
