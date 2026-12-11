@@ -41,8 +41,9 @@ Oba modele były trenowane na 12 epokach.
 ## Wyniki testów rozpoznawania pojazdów przez modele
 | Zdjęcie | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
-| zdjęcie 1 | 166.0ms | 290.5ms |
-| zdjęcie 2 | 98.0ms | 347.0ms |
+| zdjęcie 1 | 98.0ms | 347.0ms |
+| zdjęcie 2 | 166.0ms | 290.5ms |
+| zdjęcie 3 | 151.8ms | 244.8ms |
 
 ## Wnioski
 - modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
