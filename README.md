@@ -45,6 +45,17 @@ Oba modele były trenowane na 12 epokach.
 | zdjęcie 2 | 166.0ms | 290.5ms |
 | zdjęcie 3 | 151.8ms | 244.8ms |
 
+## Hiperparametry modeli
+| Hiperparametr | YOLOv8n | YOLO11s |
+| :--- | :---: | :---: |
+| epochs | 12 | 12 |
+| imgsz | 640 | 736 |
+| batch | 2 | 2 |
+| close_mosaic | 4 | 4 |
+| architektura | yolov8n.pt | yolo11s.pt |
+
+Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
+
 ## Wnioski
 - modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
 - lepszym rozwiązaniem jest wytrenowanie modeli na bazie danych ****
