@@ -56,6 +56,9 @@ Oba modele były trenowane na 12 epokach.
 
 Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
 
+#### Liczba epok (epochs) (ile razy model przeszedł po danych i zmienił swoje wagi)
+Zbyt mała liczba epok powoduje, że model jest niedouczony (underfitting), czyli wagi sieci nie zdążyły się jeszcze dobrze dopasować, natomiast zbyt duża liczba epok powoduje, że model jest przeuczony (overfitting), czyli model za bardzo dopasował swoje wyniki do danych treningowych, zamiast znaleźć wzorce, zamiast nauczyć się ogólnej zasady.
+
 ## Wnioski
 - modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
 - lepszym rozwiązaniem jest wytrenowanie modeli na bazie danych ****
