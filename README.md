@@ -54,8 +54,6 @@ Oba modele były trenowane na 12 epokach.
 | close_mosaic | 4 | 4 |
 | architektura | yolov8n.pt | yolo11s.pt |
 
-Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
-
 #### Liczba epok (epochs) (ile razy model przeszedł po danych i zmienił swoje wagi)
 - zbyt mała liczba epok powoduje, że model jest niedouczony (underfitting), czyli wagi sieci nie zdążyły się jeszcze dobrze dopasować
 - zbyt duża liczba epok powoduje, że model jest przeuczony (overfitting), czyli model za bardzo dopasował swoje wyniki do danych treningowych, zamiast znaleźć wzorce i nauczyć się ogólnej zasady wykrywania pojazdów.
@@ -72,7 +70,7 @@ Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości
 - 
 
 #### Architektura modeli
-- 
+- Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
 
 ## Wnioski
 - modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
