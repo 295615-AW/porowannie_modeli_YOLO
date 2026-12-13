@@ -66,7 +66,8 @@ Oba modele były trenowane na 12 epokach.
 - większy batch - stabilizuje gradient i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
 - mniejszy batch - minimalizuje ryzyko przepełnienia pamięci, ale wprowadza szum w aktualizacji wagi wydłuża czas epoki
 
-#### (close_mosaic)
+#### (close_mosaic) (technika **Mosaic** skleja 4 losowe zdjęcia w jedno, aby nauczyć model wykrywania obiektów w różnych skalach i kontekstach)
+###### clone_mosaic = 4 -> wyłącza Mosaic na ostatnie 4 epoki
 - 
 
 #### Architektura modeli
