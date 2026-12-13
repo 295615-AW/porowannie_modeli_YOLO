@@ -60,19 +60,19 @@ Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości
 - zbyt mała liczba epok powoduje, że model jest niedouczony (underfitting), czyli wagi sieci nie zdążyły się jeszcze dobrze dopasować
 - zbyt duża liczba epok powoduje, że model jest przeuczony (overfitting), czyli model za bardzo dopasował swoje wyniki do danych treningowych, zamiast znaleźć wzorce i nauczyć się ogólnej zasady wykrywania pojazdów.
 
-### Rozdzielczość zdjęć wejściowych (imgsz)
+#### Rozdzielczość zdjęć wejściowych (imgsz)
 - wyższa wartość - daje więcej szczegółów, przez co sieć lepiej uczy się małych i odległych obiektów, jednak zwiększa liczbę obliczeń, czas trwania epoki oraz zapotrzebowanie na pamięć RAM/VRAM
 - niższa wartość przyspiesza trening i zmniejsza zużycie pamięci, jednak gorzej wykrywa detale.
 
-### Rozmiar paczki (batch) (Liczba zdjęć przetwarzanych jednocześnie)
+#### Rozmiar paczki (batch) (Liczba zdjęć przetwarzanych jednocześnie)
 - większy batch - stabilizuje gradient i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
 - mniejszy batch - minimalizuje ryzyko przepełnienia pamięci, ale wprowadza szum w aktualizacji wagi wydłuża czas epoki
 
-### (close_mosaic)
+#### (close_mosaic)
+- 
 
-
-### Architektura modeli
-
+#### Architektura modeli
+- 
 
 ## Wnioski
 - modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
