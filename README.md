@@ -60,7 +60,7 @@ Oba modele były trenowane na 12 epokach.
 
 #### Rozdzielczość zdjęć wejściowych (imgsz)
 - wyższa wartość - daje więcej szczegółów, przez co sieć lepiej uczy się małych i odległych obiektów, jednak zwiększa liczbę obliczeń, czas trwania epoki oraz zapotrzebowanie na pamięć RAM/VRAM
-- niższa wartość przyspiesza trening i zmniejsza zużycie pamięci, jednak gorzej wykrywa detale.
+- niższa wartość przyspiesza trening i zmniejsza zużycie pamięci, jednak model gorzej wykrywa detale.
 
 #### Rozmiar paczki (batch) (Liczba zdjęć przetwarzanych jednocześnie)
 - większy batch - stabilizuje gradient i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
