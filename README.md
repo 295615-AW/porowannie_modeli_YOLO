@@ -3,9 +3,6 @@
 ## Cel projektu
 Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdów na zajęciach, porównanie obu modeli oraz opisanie jak hiperparametry wpływają na trening tych modeli.
 
-### Warunek
-W ostatecznym wyniku wymagany jest FPS minimum 30.
-
 ## Zbiór danych i trening
 1. Trening ogólny - pojazdy cywilne:
    - do treningu został wykorzystany zbiór danych **VisDrone** (20% danych),
@@ -13,10 +10,11 @@ W ostatecznym wyniku wymagany jest FPS minimum 30.
    - klasy zostały scalone w jedną - single class,
    - dane zawierają zdjęcia różnych pojazdów z różnej wysokości, pod różnymi kątami oraz oświetleniem,
    - oba modele były trenowane na 12 epokach.
+     
 2. Dotrenowywanie - pojazdy wojskowe:
-   - oba modele były dotrenowywane na zbiór danych **military-vehicle-dataset-v1** od Ultralicycs,
+   - oba modele były dotrenowywane na zbiorze danych **military-vehicle-dataset-v1** (podzbiór 5% danych) od Ultralicycs,
    - modele były trenowane do rozpoznawania pojazdów wojskowych - klasa [0],
-   - modele były trenowane na 5 epokach.
+   - modele były trenowane na 10 epokach.
 
 ## Porównanie modeli z dokumentacji Ultralytics
 ### YOLOv8n:
@@ -38,13 +36,25 @@ W ostatecznym wyniku wymagany jest FPS minimum 30.
 ###### Przewidywania
 - powinien być wolniejszy, ale dokładniejszy
 
-## Porównanie modeli na własnych danych uzyskanych podczas treningu
+## Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **VisDrone**
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
 | Precision | 0.825 | 0.736 |
 | Recall | 0.614 | 0.5549 |
 | mAP@0.5 | 0.712 | 0.614 |
 | mAP@0.5:0.95 | 0.438 | 0.377 |
+
+## Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **military-vehicle-dataset-v1**
+| Metryka | YOLOv8n | YOLO11s |
+| :--- | :---: | :---: |
+| Precision | 0.725 | 0.603 |
+| Recall | 0.632 | 0.537 |
+| mAP@0.5 | 0.678 | 0.565 |
+| mAP@0.5:0.95 | 0.342 | 0.269 |
+
+## FPS modeli - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
+- YOLOv8n - 59.1 FPS
+- YOLO11s - 47.8 FPS
 
 ## Wyniki testów rozpoznawania pojazdów przez modele
 | Zdjęcie | YOLOv8n | YOLO11s |
@@ -53,7 +63,7 @@ W ostatecznym wyniku wymagany jest FPS minimum 30.
 | zdjęcie 2 | 166.0ms | 290.5ms |
 | zdjęcie 3 | 151.8ms | 244.8ms |
 
-## Hiperparametry modeli
+## Hiperparametry modeli - trening na **VisDrone**
 | Hiperparametr | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
 | epochs | 12 | 12 |
@@ -62,13 +72,21 @@ W ostatecznym wyniku wymagany jest FPS minimum 30.
 | close_mosaic | 4 | 4 |
 | architektura | yolov8n.pt | yolo11s.pt |
 
+## Hiperparametry modeli - trening na **military-vehicle-dataset-v1**
+| Hiperparametr | YOLOv8n | YOLO11s |
+| :--- | :---: | :---: |
+| epochs | 10 | 10 |
+| imgsz | 640 | 736 |
+| batch | 16 | 16 |
+| architektura | yolov8n.pt | yolo11s.pt |
+
 #### Liczba epok (epochs) (ile razy model przeszedł po danych i zmienił swoje wagi)
 - zbyt mała liczba epok powoduje, że model jest niedouczony (underfitting), czyli wagi sieci nie zdążyły się jeszcze dobrze dopasować
-- zbyt duża liczba epok powoduje, że model jest przeuczony (overfitting), czyli model za bardzo dopasował swoje wyniki do danych treningowych, zamiast znaleźć wzorce i nauczyć się ogólnej zasady wykrywania pojazdów.
+- zbyt duża liczba epok powoduje, że model jest przeuczony (overfitting), czyli model za bardzo dopasował swoje wyniki do danych treningowych, zamiast znaleźć wzorce i nauczyć się ogólnej zasady wykrywania pojazdów
 
 #### Rozdzielczość zdjęć wejściowych (imgsz)
 - wyższa wartość - daje więcej szczegółów, przez co sieć lepiej uczy się małych i odległych obiektów, jednak zwiększa liczbę obliczeń, czas trwania epoki oraz zapotrzebowanie na pamięć RAM/VRAM
-- niższa wartość przyspiesza trening i zmniejsza zużycie pamięci, jednak model gorzej wykrywa detale.
+- niższa wartość - przyspiesza trening i zmniejsza zużycie pamięci, jednak model gorzej wykrywa detale
 
 #### Rozmiar paczki (batch) (Liczba zdjęć przetwarzanych jednocześnie)
 - większy batch - zmniejsza szum w aktualizacji wag i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
