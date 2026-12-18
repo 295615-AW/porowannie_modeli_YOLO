@@ -68,7 +68,6 @@ Oba modele były trenowane na 12 epokach.
 
 #### (close_mosaic) (technika **Mosaic** skleja 4 losowe zdjęcia w jedno, aby nauczyć model wykrywania obiektów w różnych skalach i kontekstach)
 ###### clone_mosaic = 4 -> wyłącza Mosaic na ostatnie 4 epoki
-- 
 
 #### Architektura modeli
 - Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
