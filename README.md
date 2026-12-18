@@ -1,4 +1,4 @@
-# porowanie_modeli_YOLO
+# porówanie_modeli_YOLO
 
 ## Cel projektu
 Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdów na zajęciach oraz porównanie obu modeli biorąc pod uwagę ich hiperparametry.
