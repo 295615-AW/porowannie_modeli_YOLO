@@ -95,9 +95,15 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 #### Architektura modeli
 - Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
 
-## Wnioski
-- modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co słabo rozpoznają pojazdy z mniejszej wysokości
-- lepszym rozwiązaniem byłoby wytrenowanie modeli na bazie danych, która zawiera zdjęcia pojazdów z mniejszej odległości
+## Wyniki
+## Testy na zdjęciach (`conf=0.25`)
+- **Tylko VisDrone:**
+  - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**46%**); `YOLO11s` nie wykrył pojazdu.
+  - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył szczegół zamiast auta (**47%**); `YOLO11s` również wykrył szczegół zamiast auta (**57%**).
+    
+- **Po dotrenowaniu (oba zbiory):**
+  - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**79%**) i fałszywy alarm w tle (**34%**); `YOLO11s` wykrył tylko auto (**77%**).
+  - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył auto (**68%**); `YOLO11s` nie wykrył pojazdu.
 
 ### YOLOv8n:
 - szybciej działa, wyższy FPS
@@ -107,3 +113,8 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - wolniej działa, niższy FPS
 - słabszy do rozpoznawania pojazdów podczas lotu dronem, ponieważ wolniej rozpoznaje pojazdy
 - powinien być dokładniejszy, ale przez wytrenowanie na nie najlepszym zbiorze danych nie jest to zauważalne
+
+
+## Wnioski
+- modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co słabo rozpoznają pojazdy z mniejszej wysokości
+- lepszym rozwiązaniem byłoby wytrenowanie modeli na bazie danych, która zawiera zdjęcia pojazdów z mniejszej odległości
