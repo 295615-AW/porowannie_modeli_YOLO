@@ -1,7 +1,7 @@
 # porówanie_modeli_YOLO
 
 ## Cel projektu
-Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdów na zajęciach oraz porównanie obu modeli biorąc pod uwagę ich hiperparametry.
+Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdów na zajęciach, porównanie obu modeli oraz opisanie jak hiperparametry wpływają na trening tych modeli.
 
 ### Warunek
 W ostatecznym wyniku wymagany jest FPS minimum 30.
