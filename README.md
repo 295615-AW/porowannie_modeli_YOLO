@@ -71,8 +71,8 @@ W ostatecznym wyniku wymagany jest FPS minimum 30.
 - niższa wartość przyspiesza trening i zmniejsza zużycie pamięci, jednak model gorzej wykrywa detale.
 
 #### Rozmiar paczki (batch) (Liczba zdjęć przetwarzanych jednocześnie)
-- większy batch - stabilizuje gradient i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
-- mniejszy batch - minimalizuje ryzyko przepełnienia pamięci, ale wprowadza szum w aktualizacji wagi wydłuża czas epoki
+- większy batch - zmniejsza szum w aktualizacji wag i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
+- mniejszy batch - minimalizuje ryzyko przepełnienia pamięci, ale zwiększa szum w aktualizacji wag i wydłuża czas trwania epoki
 
 #### (close_mosaic) (technika **Mosaic** skleja 4 losowe zdjęcia w jedno, aby nauczyć model wykrywania obiektów w różnych skalach i kontekstach)
 ###### clone_mosaic = 4 -> wyłącza Mosaic na ostatnie 4 epoki
