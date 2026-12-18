@@ -96,7 +96,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
 
 ## Wyniki
-## Testy na zdjęciach (`conf=0.25`)
+### Testy na zdjęciach (`conf=0.25`)
 - **Tylko VisDrone:**
   - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**46%**); `YOLO11s` nie wykrył pojazdu.
   - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył szczegół zamiast auta (**47%**); `YOLO11s` również wykrył szczegół zamiast auta (**57%**).
