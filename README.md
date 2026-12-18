@@ -1,4 +1,4 @@
-# porówanie_modeli_YOLO
+# porównanie_modeli_YOLO
 
 ## Cel projektu
 Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdów na zajęciach, porównanie obu modeli oraz opisanie jak hiperparametry wpływają na trening tych modeli.
@@ -12,7 +12,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
    - oba modele były trenowane na 12 epokach.
      
 2. Dotrenowywanie - pojazdy wojskowe:
-   - oba modele były dotrenowywane na zbiorze danych **military-vehicle-dataset-v1** (podzbiór 5% danych) od Ultralicycs,
+   - oba modele były dotrenowywane na zbiorze danych **military-vehicle-dataset-v1** (podzbiór 5% danych) od Ultralytics,
    - modele były trenowane do rozpoznawania pojazdów wojskowych - klasa [0],
    - modele były trenowane na 10 epokach.
 
@@ -40,7 +40,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
 | Precision | 0.825 | 0.736 |
-| Recall | 0.614 | 0.5549 |
+| Recall | 0.614 | 0.555 |
 | mAP@0.5 | 0.712 | 0.614 |
 | mAP@0.5:0.95 | 0.438 | 0.377 |
 
@@ -52,16 +52,13 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | mAP@0.5 | 0.678 | 0.565 |
 | mAP@0.5:0.95 | 0.342 | 0.269 |
 
-## FPS modeli - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
+## FPS modeli (tylko VisDrone) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
+- YOLOv8n - 62.4 FPS
+- YOLO11s - 53.2 FPS
+  
+## FPS modeli (oba zbiory) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
 - YOLOv8n - 59.1 FPS
 - YOLO11s - 47.8 FPS
-
-## Wyniki testów rozpoznawania pojazdów przez modele
-| Zdjęcie | YOLOv8n | YOLO11s |
-| :--- | :---: | :---: |
-| zdjęcie 1 | 98.0ms | 347.0ms |
-| zdjęcie 2 | 166.0ms | 290.5ms |
-| zdjęcie 3 | 151.8ms | 244.8ms |
 
 ## Hiperparametry modeli - trening na **VisDrone**
 | Hiperparametr | YOLOv8n | YOLO11s |
@@ -93,19 +90,20 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - mniejszy batch - minimalizuje ryzyko przepełnienia pamięci, ale zwiększa szum w aktualizacji wag i wydłuża czas trwania epoki
 
 #### (close_mosaic) (technika **Mosaic** skleja 4 losowe zdjęcia w jedno, aby nauczyć model wykrywania obiektów w różnych skalach i kontekstach)
-###### clone_mosaic = 4 -> wyłącza Mosaic na ostatnie 4 epoki
+###### close_mosaic = 4 -> wyłącza Mosaic na ostatnie 4 epoki
 
 #### Architektura modeli
 - Wybór modelu to wybór hiperparametrów strukturalnych takich jak głębokości i szerokości sieci.
 
 ## Wnioski
-- modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co modele słabo rozpoznają pojazdy z mniejszej wysokości
-- lepszym rozwiązaniem jest wytrenowanie modeli na bazie danych ****
+- modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co słabo rozpoznają pojazdy z mniejszej wysokości
+- lepszym rozwiązaniem byłoby wytrenowanie modeli na bazie danych, która zawiera zdjęcia pojazdów z mniejszej odległości
 
 ### YOLOv8n:
-- szybciej działa
+- szybciej działa, wyższy FPS
 - lepszy do szybkiego rozpoznawania podczas lotu dronem
 
 ### YOLO11s:
-- wolniej działa
-- lepsza dokładność przy mniejszych pojazdach, kosztem czasu działania
+- wolniej działa, niższy FPS
+- słabszy do rozpoznawania pojazdów podczas lotu dronem, ponieważ wolniej rozpoznaje pojazdy
+- powinien być dokładniejszy, ale przez wytrenowanie na nie najlepszym zbiorze danych nie jest to zauważalne
