@@ -7,8 +7,16 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 W ostatecznym wyniku wymagany jest FPS minimum 30.
 
 ## Zbiór danych i trening
-Do treningu został wykorzystany podzbiór **VisDrone** (20% danych). Modele były trenowane tylko do rozpoznawania: samochodów, vanów, busów dostawczych, furgonetek, samochodów ciężarowych oraz autobusów - są to wybrane 4 kategorie [3, 4, 5, 8] z wszystkich dostępnych w zbiorze danych **VisDrone**. Wybrany podzbiór oraz klasy zawierają zdjęcia różnych pojazdów z różnej wysokości, pod różnymi kątami oraz oświetleniem.
-Oba modele były trenowane na 12 epokach.
+1. Trening ogólny - pojazdy cywilne:
+   - do treningu został wykorzystany zbiór danych **VisDrone** (20% danych),
+   - modele były trenowane tylko do rozpoznawania: samochodów, vanów, busów dostawczych, furgonetek, samochodów ciężarowych oraz autobusów - są to wybrane 4 kategorie [3, 4, 5, 8] z wszystkich dostępnych w zbiorze **VisDrone**,
+   - klasy zostały scalone w jedną - single class,
+   - dane zawierają zdjęcia różnych pojazdów z różnej wysokości, pod różnymi kątami oraz oświetleniem,
+   - oba modele były trenowane na 12 epokach.
+2. Dotrenowywanie - pojazdy wojskowe:
+   - oba modele były dotrenowywane na zbiór danych **military-vehicle-dataset-v1** od Ultralicycs,
+   - modele były trenowane do rozpoznawania pojazdów wojskowych - klasa [0],
+   - modele były trenowane na 5 epokach.
 
 ## Porównanie modeli z dokumentacji Ultralytics
 ### YOLOv8n:
