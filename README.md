@@ -36,7 +36,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 ###### Przewidywania
 - powinien być wolniejszy, ale dokładniejszy
 
-## Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **VisDrone**
+### Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **VisDrone**
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
 | Precision | 0.825 | 0.736 |
@@ -44,7 +44,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | mAP@0.5 | 0.712 | 0.614 |
 | mAP@0.5:0.95 | 0.438 | 0.377 |
 
-## Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **military-vehicle-dataset-v1**
+### Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **military-vehicle-dataset-v1**
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
 | Precision | 0.725 | 0.603 |
