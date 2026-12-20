@@ -108,8 +108,8 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
   - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył szczegół zamiast auta (**47%**); `YOLO11s` również wykrył szczegół zamiast auta (**57%**).
     
 - **Po dotrenowaniu (oba zbiory):**
-  - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**79%**) i fałszywy alarm w tle (**34%**); `YOLO11s` wykrył tylko auto (**77%**).
-  - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył auto (**68%**); `YOLO11s` nie wykrył pojazdu.
+  - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**79%**) i fałszywy alarm w tle (**34%**); `YOLO11s` wykrył tylko auto (**83%**).
+  - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył auto (**68%**); `YOLO11s` wykrył auto (**72%**).
 
 ### YOLOv8n:
 - szybciej działa, wyższy FPS
@@ -118,9 +118,8 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 ### YOLO11s:
 - wolniej działa, niższy FPS
 - słabszy do rozpoznawania pojazdów podczas lotu dronem, ponieważ wolniej rozpoznaje pojazdy
-- powinien być dokładniejszy, ale przez wytrenowanie na nie najlepszym zbiorze danych nie jest to zauważalne
+- lepszy kiedy nie zależy nam aż tak bardzo na czasie, a potrzebujemy wyższej dokładności
 
-
-## Wnioski
+## Wnioski ogólne
 - modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co słabo rozpoznają pojazdy z mniejszej wysokości
 - lepszym rozwiązaniem byłoby wytrenowanie modeli na bazie danych, która zawiera zdjęcia pojazdów z mniejszej odległości
