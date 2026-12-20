@@ -51,18 +51,6 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | mAP@0.5 | 0.678 | 0.817 |
 | mAP@0.5:0.95 | 0.342 | 0.511 |
 
-### FPS modeli (tylko VisDrone) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
-| nazwa modelu | czas[ms] | FPS |
-| :--- | :---: | :---: |
-| YOLOv8n | 7.04 | 142.9 |
-| YOLO11s | 12.77 | 78.3 |
-  
-### FPS modeli (oba zbiory) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
-| model | czas[ms] | FPS |
-| :--- | :---: | :---: |
-| YOLOv8n | 7.14 | 140 |
-| YOLO11s | 11.66 | 86.9 |
-
 ### Hiperparametry modeli - trening na **VisDrone**
 | Hiperparametr | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
@@ -114,6 +102,18 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - **Po dotrenowaniu (oba zbiory):**
   - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**79%**) i fałszywy alarm w tle (**34%**); `YOLO11s` wykrył tylko auto (**83%**).
   - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył auto (**68%**); `YOLO11s` wykrył auto (**72%**).
+
+### FPS modeli (tylko VisDrone) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
+| nazwa modelu | czas[ms] | FPS |
+| :--- | :---: | :---: |
+| YOLOv8n | 7.04 | 142.9 |
+| YOLO11s | 12.77 | 78.3 |
+  
+### FPS modeli (oba zbiory) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
+| model | czas[ms] | FPS |
+| :--- | :---: | :---: |
+| YOLOv8n | 7.14 | 140 |
+| YOLO11s | 11.66 | 86.9 |
 
 ### YOLOv8n:
 - szybciej działa, wyższy FPS
