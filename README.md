@@ -28,7 +28,6 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 
 ### YOLO11s:
 
-<img width="1269" height="107" alt="obraz" src="https://github.com/user-attachments/assets/2313eac8-99af-4665-afe7-44d8c0b33e36" />
 <img width="866" height="145" alt="obraz" src="https://github.com/user-attachments/assets/92791b14-b2d5-4379-bbd3-c12bf5027aa1" />
 
 - większy model - więcej parametrów
