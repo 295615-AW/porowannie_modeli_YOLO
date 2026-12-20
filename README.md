@@ -47,10 +47,10 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 ### Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **military-vehicle-dataset-v1**
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
-| Precision | 0.725 | 0.603 |
-| Recall | 0.632 | 0.537 |
-| mAP@0.5 | 0.678 | 0.565 |
-| mAP@0.5:0.95 | 0.342 | 0.269 |
+| Precision | 0.725 | 0.829 |
+| Recall | 0.632 | 0.749 |
+| mAP@0.5 | 0.678 | 0.817 |
+| mAP@0.5:0.95 | 0.342 | 0.511 |
 
 ### FPS modeli (tylko VisDrone) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
 - YOLOv8n - 62.4 FPS
@@ -72,9 +72,11 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 ### Hiperparametry modeli - trening na **military-vehicle-dataset-v1**
 | Hiperparametr | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
-| epochs | 10 | 10 |
+| epochs | 10 | 20 |
 | imgsz | 640 | 736 |
 | batch | 16 | 16 |
+| lr0 | _ | 0.001 |
+| close_mosaic | _ | 4 |
 | architektura | yolov8n.pt | yolo11s.pt |
 
 #### Liczba epok (epochs) (ile razy model przeszedł po danych i zmienił swoje wagi)
