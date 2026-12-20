@@ -12,7 +12,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
    - oba modele były trenowane na 12 epokach.
      
 2. Dotrenowywanie - pojazdy wojskowe:
-   - oba modele były dotrenowywane na zbiorze danych **military-vehicle-dataset-v1** (podzbiór 5% danych) od Ultralytics,
+   - oba modele były dotrenowywane na zbiorze danych **military-vehicle-dataset-v1** (podzbiór 5% danych dla v8n, podzbiór 20% danych dla 11s) od Ultralytics,
    - modele były trenowane do rozpoznawania pojazdów wojskowych - klasa [0],
    - v8n był trenowany na 10 epokach, natomiast 11s na 20.
 
@@ -53,7 +53,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | mAP@0.5:0.95 | 0.342 | 0.511 |
 
 ### FPS modeli (tylko VisDrone) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
-| _ | czas[ms] | FPS |
+| nazwa modelu | czas[ms] | FPS |
 | :--- | :---: | :---: |
 | YOLOv8n | 7.04 | 142.9 |
 | YOLO11s | 12.77 | 78.3 |
@@ -95,6 +95,10 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - większy batch - zmniejsza szum w aktualizacji wag i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
 - mniejszy batch - minimalizuje ryzyko przepełnienia pamięci, ale zwiększa szum w aktualizacji wag i wydłuża czas trwania epoki
 
+### Learning rate (lr0) - wielkość kroku jaki stawia model, gdy zmienia swoje wagi
+- niższy - model precyzyjnie dostraja wagi, jest stabilniejszy i bezpieczny w dotrenowywaniu, ale uczy się wolniej
+- wyższy - model na początku uczy się bardzo szybko, ale mocno zmienia swoje wagi przez co może przeskoczyć idealne rozwiązanie, a przy dotrenowywaniu może zniszczyć wiedzę, którą zdobył wcześniej
+
 #### (close_mosaic) (technika **Mosaic** skleja 4 losowe zdjęcia w jedno, aby nauczyć model wykrywania obiektów w różnych skalach i kontekstach)
 ###### close_mosaic = 4 -> wyłącza Mosaic na ostatnie 4 epoki
 
@@ -121,5 +125,4 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - lepszy kiedy nie zależy nam aż tak bardzo na czasie, a potrzebujemy wyższej dokładności
 
 ## Wnioski ogólne
-- modele były trenowane na bazie danych zawierającej zdjęcia pojazdów z większej wysokości, przez co słabo rozpoznają pojazdy z mniejszej wysokości
-- lepszym rozwiązaniem byłoby wytrenowanie modeli na bazie danych, która zawiera zdjęcia pojazdów z mniejszej odległości
+- lepszym rozwiązaniem byłoby wytrenowanie modeli na zbiorze danych, który zawiera zdjęcia pojazdów z mniejszej odległości zamiast na **VisDrone**
