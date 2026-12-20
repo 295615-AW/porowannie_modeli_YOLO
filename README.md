@@ -14,7 +14,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 2. Dotrenowywanie - pojazdy wojskowe:
    - oba modele były dotrenowywane na zbiorze danych **military-vehicle-dataset-v1** (podzbiór 5% danych) od Ultralytics,
    - modele były trenowane do rozpoznawania pojazdów wojskowych - klasa [0],
-   - modele były trenowane na 10 epokach.
+   - v8n był trenowany na 10 epokach, natomiast 11s na 20.
 
 ## Porównanie modeli z dokumentacji Ultralytics
 ### YOLOv8n:
@@ -53,12 +53,16 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | mAP@0.5:0.95 | 0.342 | 0.511 |
 
 ### FPS modeli (tylko VisDrone) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
-- YOLOv8n - 62.4 FPS
-- YOLO11s - 53.2 FPS
+| _ | czas[ms] | FPS |
+| :--- | :---: | :---: |
+| YOLOv8n | 7.04 | 142.9 |
+| YOLO11s | 12.77 | 78.3 |
   
 ### FPS modeli (oba zbiory) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
-- YOLOv8n - 59.1 FPS
-- YOLO11s - 47.8 FPS
+| model | czas[ms] | FPS |
+| :--- | :---: | :---: |
+| YOLOv8n | 7.14 | 140 |
+| YOLO11s | 11.66 | 86.9 |
 
 ### Hiperparametry modeli - trening na **VisDrone**
 | Hiperparametr | YOLOv8n | YOLO11s |
@@ -75,8 +79,8 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | epochs | 10 | 20 |
 | imgsz | 640 | 736 |
 | batch | 16 | 16 |
-| lr0 | _ | 0.001 |
-| close_mosaic | _ | 4 |
+| lr0 | 0.01 | 0.001 |
+| close_mosaic | 10 | 4 |
 | architektura | yolov8n.pt | yolo11s.pt |
 
 #### Liczba epok (epochs) (ile razy model przeszedł po danych i zmienił swoje wagi)
