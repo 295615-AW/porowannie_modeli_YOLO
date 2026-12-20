@@ -1,4 +1,3 @@
-model_a = YOLO("/content/drive/MyDrive/zad11/best1.pt")
 model_a.train(
     data=DATA_PATH,
     epochs=10,
@@ -15,19 +14,19 @@ model_a.train(
     exist_ok=True
 )
 
-model_b = YOLO("/content/drive/MyDrive/zad11/best.pt")
-model_b.train(
-    data=DATA_PATH,
-    epochs=10,
+model_11s.train(
+    data=f"{BASE_DIR}/military-vehicle-dataset-v1.ndjson",
+    epochs=20,
     imgsz=736,
     batch=16,
-    workers=2,
-    fraction=0.05,
-    seed=42,
+    fraction=0.20,
     lr0=0.001,
+    close_mosaic=4,
     classes=[0],
     single_cls=True,
-    project=PROJECT_DIR,
-    name="wariant_B_11s",
+    seed=42,
+    workers=2,
+    project=f"{BASE_DIR}/runs",
+    name="wariant_B_11s_tuned",
     exist_ok=True
 )
