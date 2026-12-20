@@ -95,7 +95,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - większy batch - zmniejsza szum w aktualizacji wag i przyspiesza obliczenia na mocnych GPU, ale znacznie podnosi zużycie pamięci RAM/VRAM
 - mniejszy batch - minimalizuje ryzyko przepełnienia pamięci, ale zwiększa szum w aktualizacji wag i wydłuża czas trwania epoki
 
-### Learning rate (lr0) - wielkość kroku jaki stawia model, gdy zmienia swoje wagi
+#### Learning rate (lr0) - wielkość kroku jaki stawia model, gdy zmienia swoje wagi
 - niższy - model precyzyjnie dostraja wagi, jest stabilniejszy i bezpieczny w dotrenowywaniu, ale uczy się wolniej
 - wyższy - model na początku uczy się bardzo szybko, ale mocno zmienia swoje wagi przez co może przeskoczyć idealne rozwiązanie, a przy dotrenowywaniu może zniszczyć wiedzę, którą zdobył wcześniej
 
