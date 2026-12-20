@@ -69,6 +69,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | epochs | 12 | 12 |
 | imgsz | 640 | 736 |
 | batch | 2 | 2 |
+| lr0 | 0.01 | 0.01 |
 | close_mosaic | 4 | 4 |
 | architektura | yolov8n.pt | yolo11s.pt |
 
