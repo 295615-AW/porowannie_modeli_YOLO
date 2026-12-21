@@ -16,6 +16,9 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
    - modele były trenowane do rozpoznawania pojazdów wojskowych - klasa [0],
    - v8n był trenowany na 10 epokach, natomiast 11s na 20.
 
+3. Wyeksportowanie modeli do TensorRT
+   - oba modele wyeksporotwałam do TensorRT, żeby przyspieszyć ich działanie, ponieważ plik **.pt** zawiera dużo informacji potrzebnych tylko do trenowania modeli
+
 ## Porównanie modeli z dokumentacji Ultralytics
 ### YOLOv8n:
 
@@ -112,8 +115,10 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 ### FPS modeli (oba zbiory) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
 | model | czas[ms] | FPS |
 | :--- | :---: | :---: |
-| YOLOv8n | 7.14 | 140 |
-| YOLO11s | 11.66 | 86.9 |
+| YOLOv8n (PyTorch FP32) | 7.14 | 140 |
+| YOLO11s (PyTorch FP32) | 11.66 | 86.9 |
+| YOLOv8n (TensorRT FP16)  | 3.21 | 311.5 |
+| YOLO11s (TensorRT FP16) | 5.99 | 166.9 |
 
 ### YOLOv8n:
 - szybciej działa, wyższy FPS
