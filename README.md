@@ -16,8 +16,10 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
    - modele były trenowane do rozpoznawania pojazdów wojskowych - klasa [0],
    - v8n był trenowany na 10 epokach, natomiast 11s na 20.
 
-3. Wyeksportowanie modeli do TensorRT
-   - oba modele wyeksporotwałam do TensorRT, żeby przyspieszyć ich działanie, ponieważ plik **.pt** zawiera dużo informacji potrzebnych tylko do trenowania modeli
+3. Wyeksportowanie modeli do TensorRT + optymalizacja
+   - oba modele wyeksportowałam do TensorRT, żeby przyspieszyć ich działanie, ponieważ plik **.pt** zawiera dużo informacji potrzebnych tylko do trenowania modeli
+   - zmniejszyłam precyzje z F32 do F16
+   - połączyłam  warstwy (layer fusion)
 
 ## Porównanie modeli z dokumentacji Ultralytics
 ### YOLOv8n:
@@ -46,7 +48,7 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 | mAP@0.5 | 0.712 | 0.614 |
 | mAP@0.5:0.95 | 0.438 | 0.377 |
 
-### Porównanie modeli na własnych danych uzyskanych podczas treningu - trening **military-vehicle-dataset-v1**
+### Porównanie modeli na własnych danych uzyskanych podczas treningu - dotrenowanie na **military-vehicle-dataset-v1**
 | Metryka | YOLOv8n | YOLO11s |
 | :--- | :---: | :---: |
 | Precision | 0.725 | 0.829 |
@@ -135,3 +137,4 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 
 ## Wnioski ogólne
 - lepszym rozwiązaniem byłoby wytrenowanie modeli na zbiorze danych, który zawiera zdjęcia pojazdów z mniejszej odległości zamiast na **VisDrone**
+- dobrym rozwiązaniem było dotrenowanie modeli na zbiorze danych **military-vehicle-dataset-v1**, a potem wyeksportowanie modeli do TensorRT - poprawiło to poprawność wykrywania, a potem dwukrotnie zwiększyło FPS
