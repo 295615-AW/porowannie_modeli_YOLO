@@ -105,6 +105,10 @@ Wytrenowanie dwóch modeli YOLO (YOLOv8n oraz YOLO11s) do rozpoznawania pojazdó
 - **Po dotrenowaniu (oba zbiory):**
   - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**79%**) i fałszywy alarm w tle (**34%**); `YOLO11s` wykrył tylko auto (**83%**).
   - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył auto (**68%**); `YOLO11s` wykrył auto (**72%**).
+    
+- **Po wyeksportowaniu** (`conf=0.40`)
+   - **Zdjęcie 1 (małe auto):** `YOLOv8n` wykrył auto (**79%**); `YOLO11s` wykrył tylko auto (**83%**).
+   - **Zdjęcie 2 (duże auto):** `YOLOv8n` wykrył auto (**76%**); `YOLO11s` wykrył auto (**79%**).
 
 ### FPS modeli (tylko VisDrone) - pomiar wykonano na karcie graficznej NVIDIA Tesla T4 w Google Colab
 | nazwa modelu | czas[ms] | FPS |
